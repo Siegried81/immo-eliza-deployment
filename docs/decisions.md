@@ -74,7 +74,7 @@ The UI caption and README no longer say prices below €1M are overestimated by 
 
 155 of the 2,361 test listings share their address with a training listing, and 27 are exact twins. As deployed the error is 10.7% on those and 21.0% on the other 2,206, against 20.3% on all rows (figures with the luxury cap of 2026-11-24). The published figures are right for a listing drawn like the data; for a building the models never saw they are about 0.7 point optimistic, which is inside the noise of the test split (95% CI on MAPE about ±1.3 points). The README says so. A split grouped by address would fix it and needs a new test split, which is a design decision.
 
-## 2026-11-22: audit pass
+## 2026-11-22: the luxury flag is read, requirements are pinned
 
 No model and no published figure changed.
 - `luxury_model_available` is read. `src/train.py` wrote the flag and nothing read it, so a run with fewer than 20 luxury rows would have left the old luxury model in place and still routed to it. `api.predict.load_routing_threshold()` now returns an infinite threshold when the flag is false. The committed models (111 luxury rows) behave as before.
@@ -91,7 +91,7 @@ No model and no published figure changed.
 Why: equal-width bins over a long tail put 97% of the training surfaces in one bin. A shift of every surface by x1.5 read 0.076 ("OK"); it now reads 0.377. Doubled plot surfaces went from 0.030 to 0.561. In the other direction, 50 rows drawn from the validation split with no drift at all could read above 0.25 ("STRONG DRIFT"). Over 200 draws, the noisiest feature's 95th percentile PSI is 0.22 at 100 rows, 0.12 at 200 and 0.085 at 300, so from 300 a stable feature stays under 0.1.
 Any PSI computed before this date is not comparable with one computed after.
 
-## 2026-11-24: audit pass
+## 2026-11-24: the range always contains the estimate, API inputs are bounded
 
 No model and no headline figure changed.
 - The range is widened to include the point estimate. Three separate models priced 12 of the 2,344 standard-segment test listings outside their own range. Coverage moves from 80.42% to 80.46%; `interval_calibration.json` still records the 80.42% that `train.py` measures without this rule.
