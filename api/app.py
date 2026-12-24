@@ -103,6 +103,7 @@ class PropertyInput(BaseModel):
 def health_check():
     return {"status": "API running"}
 
+@app.head("/ping", include_in_schema=False)  # UptimeRobot's free plan only sends HEAD
 @app.get("/ping")
 def ping():
     """Lightweight keep-alive endpoint polled by UptimeRobot to prevent cold starts."""

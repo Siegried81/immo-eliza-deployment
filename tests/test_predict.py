@@ -154,6 +154,9 @@ class TestPredictEndpoint:
     def test_ping(self):
         assert client.get("/ping").json() == {"status": "alive"}
 
+    def test_ping_accepts_head(self):
+        assert client.head("/ping").status_code == 200
+
 
 class TestStateEncoding:
     """The two state dictionaries are keyed the way the data spells the states.
